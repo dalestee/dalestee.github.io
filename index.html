@@ -1,81 +1,197 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<!doctype html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>Godinat Caetano</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caetano Godinat — Portfolio</title>
+<meta name="description" content="Étudiant en BUT Informatique, IUT Limousin. Portfolio · CS student portfolio.">
+<style>
+:root{--bg:#0b0d12;--card:#141821;--line:#232938;--fg:#e8eaf0;--mute:#9aa3b5;--acc:#7c9cff;--acc2:#5eead4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,13,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.nav .logo{font-weight:700;letter-spacing:.02em;color:var(--fg);margin-right:auto}
+.nav a.l{color:var(--mute);font-size:15px}.nav a.l:hover{color:var(--fg);text-decoration:none}
+#lang{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+#lang:hover{border-color:var(--acc)}
+section{padding:80px 0 0}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin:0 0 28px;font-weight:600}
+.hero{padding-top:110px}
+.hero h1{font-size:clamp(40px,8vw,76px);line-height:1.05;margin:0 0 18px;letter-spacing:-.03em}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:20px;color:var(--mute);max-width:640px;margin:0 0 30px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;border:1px solid var(--line);color:var(--fg);margin:0 10px 10px 0;font-size:15px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#0b0d12;font-weight:600}
+.btn:hover{text-decoration:none;border-color:var(--acc)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.tag{font-size:12px;color:var(--acc2);letter-spacing:.06em}
+.tl{border-left:2px solid var(--line);padding-left:22px}
+.tl div{position:relative;margin-bottom:22px}
+.tl div::before{content:"";position:absolute;left:-29px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.tl b{display:block}.tl span{color:var(--mute);font-size:15px}
+.skill{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.bar{width:110px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.proj{display:grid;gap:28px;grid-template-columns:1fr auto;align-items:center}
+.proj img{max-width:300px;width:100%;border-radius:14px;border:1px solid var(--line)}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 12px;margin:4px 6px 0 0;font-size:13px;color:var(--mute)}
+footer{padding:80px 0 50px;color:var(--mute);font-size:14px}
+@media(max-width:700px){.nav .l{display:none}.proj{grid-template-columns:1fr}}
+@media print{
+ header.nav,#lang,.btn{display:none}
+ :root{--bg:#fff;--card:#fff;--line:#d8dce6;--fg:#111;--mute:#444;--acc:#2f4fd6;--acc2:#0e8f7e}
+ body{font-size:13px}section{padding-top:28px;break-inside:avoid}.hero{padding-top:0}
+ .hero h1 span{color:var(--acc);background:none}
+}
+</style>
 </head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top">C. Godinat</a>
+ <a class="l" href="#about" data-i="n_about"></a>
+ <a class="l" href="#skills" data-i="n_skills"></a>
+ <a class="l" href="#projects" data-i="n_proj"></a>
+ <a class="l" href="#contact" data-i="n_contact"></a>
+ <button id="lang" aria-label="Language">EN</button>
+</div></header>
 
-<body class="bg-primary text-quaternary m-0 p-0 font-montserrat">
-    <header class="flex items-center justify-center bg-primary text-quaternary p-5 bg-gradient-to-t from-primary to-secondary font-ubuntu">
-    </header>
-    <div class="flex flex-row justify-around" id="division">
-        <div class="text-tertiary flex flex-col justify-around items-center h-full leading-6 sticky top-12 space-y-3">
-            <div id="icon"><a href="mailto:caetano.godinat@etu.u-bordeaux.fr" target="_blank">
-                    <img class="icons" src="media/email-modified.png" alt="">
-                </a>
-                <a href="https://github.com/dalestee/" target="_blank">
-                    <img class="icons" src="media/github-mark-white.png" alt="">
-                </a>
-                <a href="https://www.linkedin.com/in/caetano-godinat-849980270/" target="_blank">
-                    <img class="icons" src="media/linkedin.png" alt="">
-                </a>
-            </div>
-            <h1>Godinat Caetano</h1>
-            <h3 class="text-center text-lg py-8 relative">Bachelor Student in Computer Science</h3>
-            A versatile and curious student,<br>
-            I am currently studying computer science<br>
-            at the University of Bordeaux.
-            <br>
-            <br>
-            <a class="text-center border-b border-quaternary text-quaternary no-underline" href="#experiences">Experiences</a>
-            <br>
-            <a class="text-center border-b border-quaternary text-quaternary no-underline" href="#Haskell">Haskell</a>
-            <br>
-            <a class="text-center border-b border-quaternary text-quaternary no-underline" href="#Rust">Rust</a>
-            <br>
-            <a class="text-center border-b border-quaternary text-quaternary no-underline" href="#PHP">PHP</a>
-            <br>
-            <a class="text-center border-b border-quaternary text-quaternary no-underline" href="#Python">Python</a>
-            <br>
-            <a class="text-center border-b border-quaternary text-quaternary no-underline" href="#JS">JS</a>
-        </div>
-        <div class="flex w-1/2 flex-col justify-around items-center">
-            <p>
-                As someone who is passionate about computer science, I am always looking for new projects to work on,
-                even though don't have the opportunity to finish them all, I always <span>enjoy to learn new
-                    things.</span>
-                Putting in practice what I learn is something that I find very important,
-                and that is why I am always looking for <span>projects to work on.</span>
-                Today my main focus is on the <span>SSL team NAMEC, where I am working on the software of a robot for
-                    the SSL league.</span>
-            </p>
-            <h2 class="text-center text-4xl py-8 relative ">Experience</h2>
-            <div id="experiences">
-            </div>
-            <h2 class="text-center text-4xl py-8 relative">Projects</h2>
-            <div id="Haskell">
-                <h3 class="text-center text-lg py-8 relative">Haskell</h3>
-            </div>
-            <div id="Rust">
-                <h3 class="text-center text-lg py-8 relative">Rust</h3>
-            </div>
-            <div id="PHP">
-                <h3 class="text-center text-lg py-8 relative">PHP</h3>
-            </div>
-            <div id="Python">
-                <h3 class="text-center text-lg py-8 relative">Python</h3>
-            </div>
-            <div id="JS">
-                <h3 class="text-center text-lg py-8 relative">JS</h3>
-            </div>
-        </div>
-    </div>
-    <footer>
-    </footer>
+<main class="wrap" id="top">
+<section class="hero">
+ <div class="tag" data-i="school"></div>
+ <h1>Caetano<br><span>Godinat</span></h1>
+ <p data-i="tagline"></p>
+ <a class="btn p" href="#contact" data-i="cta"></a>
+ <a class="btn" href="https://github.com/dalestee">GitHub</a>
+</section>
+
+<section id="about">
+ <h2 data-i="n_about"></h2>
+ <div class="grid">
+  <div class="card"><h3 data-i="mot_t"></h3><p data-i="mot"></p></div>
+  <div class="card"><h3 data-i="goal_t"></h3><p data-i="goal"></p></div>
+ </div>
+ <br>
+ <div class="tl">
+  <div><b data-i="e3"></b><span data-i="e3s"></span></div>
+  <div><b data-i="e2"></b><span data-i="e2s"></span></div>
+  <div><b data-i="e1"></b><span data-i="e1s"></span></div>
+ </div>
+</section>
+
+<section id="values">
+ <h2 data-i="val_t"></h2>
+ <div class="grid">
+  <div class="card"><h3 data-i="v1"></h3><p data-i="v1d"></p></div>
+  <div class="card"><h3 data-i="v2"></h3><p data-i="v2d"></p></div>
+  <div class="card"><h3 data-i="v3"></h3><p data-i="v3d"></p></div>
+  <div class="card"><h3 data-i="v4"></h3><p data-i="v4d"></p></div>
+  <div class="card"><h3 data-i="v5"></h3><p data-i="v5d"></p></div>
+ </div>
+</section>
+
+<section id="skills">
+ <h2 data-i="n_skills"></h2>
+ <div class="grid">
+  <div class="card"><h3 data-i="tech"></h3>
+   <div class="skill">Python<div class="bar"><i style="width:60%"></i></div></div>
+   <div class="skill">Java<div class="bar"><i style="width:60%"></i></div></div>
+   <div class="skill">C<div class="bar"><i style="width:60%"></i></div></div>
+   <div class="skill">Bash<div class="bar"><i style="width:40%"></i></div></div>
+   <div class="skill">SQL<div class="bar"><i style="width:60%"></i></div></div>
+  </div>
+  <div class="card"><h3 data-i="langs"></h3>
+   <div class="skill"><span data-i="fr"></span><div class="bar"><i style="width:100%"></i></div></div>
+   <div class="skill"><span data-i="en"></span><div class="bar"><i style="width:80%"></i></div></div>
+   <div class="skill"><span data-i="pt"></span><div class="bar"><i style="width:100%"></i></div></div>
+   <div class="skill"><span data-i="es"></span><div class="bar"><i style="width:60%"></i></div></div>
+  </div>
+  <div class="card"><h3 data-i="soft"></h3><p data-i="softd"></p></div>
+ </div>
+</section>
+
+<section id="projects">
+ <h2 data-i="n_proj"></h2>
+ <div class="card proj">
+  <div>
+   <div class="tag">Java · Android Studio</div>
+   <h3 data-i="p1"></h3><p data-i="p1d"></p>
+   <p><b data-i="next"></b> <span data-i="p1n"></span></p>
+   <div class="chips"><span>Java</span><span>Android</span></div>
+  </div>
+  <img src="img/app.png" alt="Application screenshots">
+ </div>
+ <br>
+ <div class="card">
+  <div class="tag">SAE S1.02 · IUT Limousin</div>
+  <h3 data-i="p2"></h3><p data-i="p2d"></p>
+  <div class="chips"><span>Java</span><span>Console</span><span>Bots</span></div>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 data-i="n_contact"></h2>
+ <div class="card">
+  <p><a href="mailto:caetano.godinat@etu.unilim.fr">caetano.godinat@etu.unilim.fr</a><br>
+  <a href="https://github.com/dalestee">github.com/dalestee</a></p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Caetano Godinat</div></footer>
+
+<script>
+const T={
+fr:{n_about:"À propos",n_skills:"Compétences",n_proj:"Projets",n_contact:"Contact",
+school:"BUT Informatique · IUT Limousin",
+tagline:"Étudiant en informatique, curieux de robotique, d'IA et de nouvelles technologies, avec l'ambition de poursuivre mes études à l'international.",
+cta:"Me contacter",
+mot_t:"Motivations",mot:"Profiter au maximum de mes capacités en langues grâce à un parcours à l'international. Je veux devenir ingénieur informatique : le métier demande une connaissance générale des outils informatiques, en plus des maths, l'une de mes matières préférées. Sans spécialisation pour l'instant, je privilégie un parcours généraliste.",
+goal_t:"Objectif de carrière",goal:"Étudier à l'étranger : plus d'opportunités dans les pays anglophones (Canada, États-Unis) et nordiques. Ayant vécu dans plusieurs pays, j'aime découvrir d'autres cultures. Je souhaite travailler en robotique, en IA et dans le développement de nouvelles technologies, et le hardware m'attire aussi.",
+e3:"BUT Informatique",e3s:"IUT Limousin, Limoges · 2022 →",
+e2:"Bac spécialités NSI / Maths",e2s:"Lycée Gustave Eiffel, Bordeaux · 2019–2022",
+e1:"Emplois d'été",e1s:"Champs de haricots verts et boulangerie · 2020 et 2021",
+val_t:"Valeurs",
+v1:"Honnêteté et intégrité",v1d:"Être vrai et transparent fait un bon environnement de travail.",
+v2:"Responsabilité",v2d:"Assumer ses actions est essentiel pour bien vivre en communauté.",
+v3:"Être juste",v3d:"Savoir juger les situations et trouver des réponses dans les cas délicats.",
+v4:"Tolérance",v4d:"Chacun a des qualités différentes ; c'est la valeur la plus importante pour enseigner.",
+v5:"Éco-responsabilité",v5d:"Penser à l'environnement quand on développe sera de plus en plus important.",
+tech:"Informatique",langs:"Langues",soft:"Savoir-être",softd:"Patient · Responsable · Honnête",
+fr:"Français",en:"Anglais",pt:"Portugais",es:"Espagnol",
+p1:"Application de statistiques",p1d:"Application Android pour relever des statistiques simplement au téléphone, par exemple le pourcentage de personnes qui fument dans la rue : un clic « stat » ou « pas stat », puis pourcentage et effectif.",
+next:"Prochaine étape :",p1n:"sauvegarder les données avec une description (lieu, contexte) et partager les résultats.",
+p2:"Jeux en console (SAE S1.02)",p2d:"Amélioration d'une application console (morpion, jeu des allumettes, devinettes, puissance 4) : deux niveaux de bot par jeu et un tableau des scores des joueurs enregistrés."},
+en:{n_about:"About",n_skills:"Skills",n_proj:"Projects",n_contact:"Contact",
+school:"BUT Computer Science · IUT Limousin",
+tagline:"Computer science student curious about robotics, AI and emerging tech, aiming to continue my studies abroad.",
+cta:"Get in touch",
+mot_t:"Motivation",mot:"I want to make the most of my language skills through an international path. I aim to become a software engineer: the job needs broad knowledge of computing tools, plus maths, one of my favourite subjects. With no specialisation yet, I prefer a general curriculum.",
+goal_t:"Career goal",goal:"Study abroad: more opportunities in English-speaking countries (Canada, USA) and the Nordics. Having lived in several countries, I enjoy discovering other cultures. I want to work in robotics, AI and new technologies, and hardware appeals to me too.",
+e3:"BUT Computer Science",e3s:"IUT Limousin, Limoges · 2022 →",
+e2:"Baccalauréat, NSI / Maths specialties",e2s:"Lycée Gustave Eiffel, Bordeaux · 2019–2022",
+e1:"Summer jobs",e1s:"Green bean fields and bakery · 2020 and 2021",
+val_t:"Values",
+v1:"Honesty & integrity",v1d:"Being genuine and transparent makes a good workplace.",
+v2:"Responsibility",v2d:"Owning your actions is essential to living well in a community.",
+v3:"Fairness",v3d:"Judging situations well and finding answers in delicate cases.",
+v4:"Tolerance",v4d:"People have different strengths; it is the most important value when teaching.",
+v5:"Eco-responsibility",v5d:"Thinking about the environment while developing will matter more and more.",
+tech:"Tech",langs:"Languages",soft:"Soft skills",softd:"Patient · Responsible · Honest",
+fr:"French",en:"English",pt:"Portuguese",es:"Spanish",
+p1:"Statistics app",p1d:"Android app to collect statistics quickly on a phone, e.g. the share of people smoking in the street: tap “stat” or “no stat”, then get the percentage and count.",
+next:"Next:",p1n:"save the data with a description (place, context) and share the results.",
+p2:"Console games (SAE S1.02)",p2d:"Improved a console app (tic-tac-toe, matchsticks, guessing games, connect four): two bot difficulty levels per game and a scoreboard for registered players."}};
+const b=document.getElementById("lang");
+function set(l){document.documentElement.lang=l;localStorage.lang=l;b.textContent=l=="fr"?"EN":"FR";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i])}
+b.onclick=()=>set(document.documentElement.lang=="fr"?"en":"fr");
+set(new URLSearchParams(location.search).get("lang")||localStorage.lang||(navigator.language.startsWith("fr")?"fr":"en"));
+</script>
 </body>
-<script src="createProjDiv.js"></script>
-
 </html>
