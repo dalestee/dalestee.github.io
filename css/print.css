@@ -1,0 +1,39 @@
+/* ---------- Print (used to generate the PDFs) ---------- */
+@media print {
+  :root {
+    --bg: #fff;
+    --card: #fff;
+    --line: #d8dce6;
+    --fg: #111;
+    --mute: #444;
+    --accent: #2f4fd6;
+    --accent-2: #0e8f7e;
+  }
+
+  .nav,
+  .btn {
+    display: none;
+  }
+
+  body {
+    font-size: 13px;
+  }
+
+  .card {
+    break-inside: avoid;
+  }
+
+  section {
+    padding-top: 28px;
+    break-inside: avoid;
+  }
+
+  .hero {
+    padding-top: 0;
+  }
+
+  .hero h1 span {
+    background: none;
+    color: var(--accent);
+  }
+}

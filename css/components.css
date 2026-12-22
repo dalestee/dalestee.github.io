@@ -1,0 +1,62 @@
+/* ---------- Cards ---------- */
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--mute);
+}
+
+.card img {
+  max-width: 260px;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--accent-2);
+}
+
+.chips span {
+  display: inline-block;
+  margin: 4px 6px 0 0;
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.card.featured {
+  grid-column: 1 / -1;
+  border-color: var(--accent);
+  border-left-width: 5px;
+}
+
+.card.featured h3 {
+  font-size: 22px;
+}
